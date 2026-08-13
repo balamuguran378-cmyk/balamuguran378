@@ -1,0 +1,853 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>MediCare Plus Hospital</title>
+<script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+<script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+<script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --primary:#0F4C75;
+  --primary-light:#1B6CA8;
+  --accent:#00B4D8;
+  --accent-warm:#FFB347;
+  --green:#2D9A6A;
+  --red:#E05252;
+  --bg:#F7FAFD;
+  --white:#fff;
+  --text:#1a2332;
+  --text-muted:#6B7D8E;
+  --border:#E2ECF4;
+  --card-shadow:0 2px 16px rgba(15,76,117,0.08);
+  --radius:14px;
+  --radius-sm:8px;
+}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;}
+h1,h2,h3{font-family:'Playfair Display',serif;}
+.serif{font-family:'Playfair Display',serif;}
+button{cursor:pointer;font-family:'DM Sans',sans-serif;}
+input,select,textarea{font-family:'DM Sans',sans-serif;}
+::-webkit-scrollbar{width:6px;}
+::-webkit-scrollbar-thumb{background:#B8D4E8;border-radius:3px;}
+/* NAV */
+.nav{background:var(--white);border-bottom:1.5px solid var(--border);position:sticky;top:0;z-index:100;box-shadow:0 2px 12px rgba(15,76,117,0.06);}
+.nav-inner{max-width:1200px;margin:0 auto;padding:0 24px;display:flex;align-items:center;justify-content:space-between;height:70px;}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;}
+.logo-icon{width:40px;height:40px;background:linear-gradient(135deg,var(--primary),var(--accent));border-radius:10px;display:flex;align-items:center;justify-content:center;}
+.logo-icon svg{width:22px;height:22px;fill:white;}
+.logo-text{font-family:'Playfair Display',serif;font-size:20px;font-weight:700;color:var(--primary);line-height:1.1;}
+.logo-sub{font-size:10px;color:var(--text-muted);font-family:'DM Sans',sans-serif;font-weight:400;letter-spacing:0.08em;text-transform:uppercase;}
+.nav-links{display:flex;align-items:center;gap:6px;}
+.nav-link{padding:8px 16px;border-radius:8px;border:none;background:transparent;font-size:14px;font-weight:500;color:var(--text-muted);transition:all 0.2s;}
+.nav-link:hover,.nav-link.active{background:rgba(15,76,117,0.08);color:var(--primary);}
+.nav-cta{background:var(--primary);color:white;padding:9px 20px;border-radius:8px;border:none;font-size:14px;font-weight:600;transition:all 0.2s;}
+.nav-cta:hover{background:var(--primary-light);transform:translateY(-1px);}
+/* HERO */
+.hero{background:linear-gradient(135deg,#0F4C75 0%,#1B6CA8 50%,#00B4D8 100%);min-height:560px;display:flex;align-items:center;position:relative;overflow:hidden;}
+.hero::before{content:'';position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");}
+.hero-inner{max-width:1200px;margin:0 auto;padding:60px 24px;display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;}
+.hero-badge{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,0.15);border:1px solid rgba(255,255,255,0.25);color:white;font-size:12px;font-weight:500;padding:6px 14px;border-radius:20px;margin-bottom:20px;letter-spacing:0.06em;text-transform:uppercase;}
+.hero h1{font-size:52px;font-weight:700;color:white;line-height:1.12;margin-bottom:20px;}
+.hero h1 span{color:#FFE082;}
+.hero-desc{font-size:17px;color:rgba(255,255,255,0.85);line-height:1.7;margin-bottom:36px;font-weight:300;}
+.hero-btns{display:flex;gap:14px;flex-wrap:wrap;}
+.btn-white{background:white;color:var(--primary);padding:13px 28px;border-radius:10px;border:none;font-size:15px;font-weight:600;transition:all 0.2s;}
+.btn-white:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(0,0,0,0.15);}
+.btn-outline-white{background:transparent;color:white;border:2px solid rgba(255,255,255,0.5);padding:13px 28px;border-radius:10px;font-size:15px;font-weight:600;transition:all 0.2s;}
+.btn-outline-white:hover{background:rgba(255,255,255,0.1);border-color:white;}
+.hero-stats{display:flex;gap:24px;margin-top:40px;}
+.hero-stat{text-align:center;}
+.hero-stat-num{font-family:'Playfair Display',serif;font-size:28px;font-weight:700;color:#FFE082;}
+.hero-stat-label{font-size:12px;color:rgba(255,255,255,0.7);margin-top:2px;}
+.hero-img-card{background:white;border-radius:20px;padding:28px;box-shadow:0 20px 60px rgba(0,0,0,0.2);}
+.hero-img-top{width:100%;height:220px;border-radius:12px;object-fit:cover;background:linear-gradient(135deg,#E3F2FD,#B3E5FC);display:flex;align-items:center;justify-content:center;}
+.hero-doctors{display:flex;gap:10px;margin-top:16px;}
+.hero-doc-card{flex:1;background:#F0F9FF;border-radius:10px;padding:12px;text-align:center;}
+.hero-doc-avatar{width:44px;height:44px;border-radius:50%;margin:0 auto 8px;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:16px;color:white;}
+.hero-doc-name{font-size:11px;font-weight:600;color:var(--text);}
+.hero-doc-spec{font-size:10px;color:var(--text-muted);}
+/* STATS BAR */
+.stats-bar{background:var(--primary);padding:20px 0;}
+.stats-bar-inner{max-width:1200px;margin:0 auto;padding:0 24px;display:grid;grid-template-columns:repeat(4,1fr);gap:0;}
+.stat-item{text-align:center;border-right:1px solid rgba(255,255,255,0.15);padding:0 16px;}
+.stat-item:last-child{border-right:none;}
+.stat-num{font-family:'Playfair Display',serif;font-size:30px;font-weight:700;color:#FFE082;}
+.stat-label{font-size:13px;color:rgba(255,255,255,0.8);margin-top:2px;}
+/* SECTIONS */
+.section{padding:80px 0;}
+.section-inner{max-width:1200px;margin:0 auto;padding:0 24px;}
+.section-label{font-size:12px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:var(--accent);margin-bottom:8px;}
+.section-title{font-size:38px;font-weight:700;color:var(--text);margin-bottom:16px;line-height:1.2;}
+.section-desc{font-size:16px;color:var(--text-muted);line-height:1.7;max-width:520px;}
+.section-head{margin-bottom:48px;}
+/* DEPARTMENTS */
+.dept-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
+.dept-card{background:white;border-radius:var(--radius);padding:28px;border:1.5px solid var(--border);transition:all 0.25s;cursor:pointer;}
+.dept-card:hover{transform:translateY(-4px);box-shadow:var(--card-shadow);border-color:var(--accent);}
+.dept-icon{width:52px;height:52px;border-radius:12px;display:flex;align-items:center;justify-content:center;margin-bottom:16px;font-size:24px;}
+.dept-name{font-size:17px;font-weight:600;color:var(--text);margin-bottom:6px;}
+.dept-desc{font-size:13px;color:var(--text-muted);line-height:1.6;}
+.dept-count{font-size:12px;font-weight:600;color:var(--accent);margin-top:12px;}
+/* DOCTORS */
+.doctors-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;}
+.doctor-card{background:white;border-radius:var(--radius);overflow:hidden;border:1.5px solid var(--border);transition:all 0.25s;}
+.doctor-card:hover{transform:translateY(-4px);box-shadow:var(--card-shadow);}
+.doctor-img{height:180px;display:flex;align-items:center;justify-content:center;font-size:56px;position:relative;}
+.doctor-badge{position:absolute;top:12px;right:12px;background:var(--green);color:white;font-size:10px;font-weight:600;padding:3px 8px;border-radius:20px;}
+.doctor-info{padding:16px;}
+.doctor-name{font-size:15px;font-weight:600;color:var(--text);margin-bottom:3px;}
+.doctor-spec{font-size:12px;color:var(--accent);font-weight:500;margin-bottom:8px;}
+.doctor-meta{display:flex;gap:12px;}
+.doctor-meta-item{font-size:11px;color:var(--text-muted);}
+.doctor-meta-item span{font-weight:600;color:var(--text);}
+.doctor-book-btn{width:100%;background:var(--primary);color:white;border:none;padding:10px;font-size:13px;font-weight:600;transition:all 0.2s;}
+.doctor-book-btn:hover{background:var(--primary-light);}
+/* APPOINTMENT SECTION */
+.appt-section{background:linear-gradient(135deg,#EBF5FF,#F0FFFE);border-radius:20px;padding:0;overflow:hidden;display:grid;grid-template-columns:1fr 1.2fr;}
+.appt-left{padding:48px;background:var(--primary);color:white;}
+.appt-left h2{color:white;margin-bottom:16px;}
+.appt-steps{margin-top:32px;display:flex;flex-direction:column;gap:20px;}
+.appt-step{display:flex;gap:14px;align-items:flex-start;}
+.appt-step-num{width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,0.15);border:1.5px solid rgba(255,255,255,0.3);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600;color:white;flex-shrink:0;}
+.appt-step-text h4{font-size:14px;font-weight:600;color:white;margin-bottom:3px;}
+.appt-step-text p{font-size:12px;color:rgba(255,255,255,0.7);}
+.appt-right{padding:40px;}
+.appt-form{display:flex;flex-direction:column;gap:16px;}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+.form-group{display:flex;flex-direction:column;gap:6px;}
+.form-label{font-size:13px;font-weight:500;color:var(--text);}
+.form-input{padding:11px 14px;border:1.5px solid var(--border);border-radius:var(--radius-sm);font-size:14px;color:var(--text);background:white;transition:border 0.2s;outline:none;}
+.form-input:focus{border-color:var(--accent);}
+.form-select{padding:11px 14px;border:1.5px solid var(--border);border-radius:var(--radius-sm);font-size:14px;color:var(--text);background:white;outline:none;cursor:pointer;}
+.form-select:focus{border-color:var(--accent);}
+.form-textarea{padding:11px 14px;border:1.5px solid var(--border);border-radius:var(--radius-sm);font-size:14px;color:var(--text);background:white;resize:vertical;min-height:80px;outline:none;}
+.form-textarea:focus{border-color:var(--accent);}
+.submit-btn{background:var(--primary);color:white;border:none;padding:14px;border-radius:var(--radius-sm);font-size:15px;font-weight:600;transition:all 0.2s;}
+.submit-btn:hover{background:var(--primary-light);transform:translateY(-1px);}
+.submit-btn:disabled{opacity:0.6;cursor:not-allowed;transform:none;}
+/* PATIENT DASHBOARD */
+.dashboard-section{background:white;border-radius:20px;padding:40px;border:1.5px solid var(--border);}
+.patient-header{display:flex;align-items:center;gap:16px;margin-bottom:32px;padding-bottom:24px;border-bottom:1.5px solid var(--border);}
+.patient-avatar{width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,var(--primary),var(--accent));display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:700;color:white;}
+.patient-name{font-size:20px;font-weight:700;color:var(--text);}
+.patient-id{font-size:13px;color:var(--text-muted);margin-top:2px;}
+.appt-tabs{display:flex;gap:8px;margin-bottom:24px;}
+.appt-tab{padding:8px 20px;border-radius:8px;border:1.5px solid var(--border);background:transparent;font-size:13px;font-weight:500;color:var(--text-muted);transition:all 0.2s;}
+.appt-tab.active{background:var(--primary);color:white;border-color:var(--primary);}
+.appt-list{display:flex;flex-direction:column;gap:12px;}
+.appt-item{background:var(--bg);border-radius:12px;padding:16px 20px;display:flex;align-items:center;justify-content:space-between;border:1.5px solid var(--border);}
+.appt-item.upcoming{border-left:4px solid var(--accent);}
+.appt-item.past{border-left:4px solid var(--text-muted);opacity:0.75;}
+.appt-item.cancelled{border-left:4px solid var(--red);opacity:0.6;}
+.appt-doc{display:flex;align-items:center;gap:12px;}
+.appt-doc-avatar{width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:18px;background:#E8F4FF;}
+.appt-doc-name{font-size:14px;font-weight:600;color:var(--text);}
+.appt-doc-spec{font-size:12px;color:var(--text-muted);}
+.appt-datetime{text-align:right;}
+.appt-date{font-size:14px;font-weight:600;color:var(--text);}
+.appt-time{font-size:12px;color:var(--text-muted);margin-top:2px;}
+.appt-status{padding:4px 12px;border-radius:20px;font-size:11px;font-weight:600;}
+.appt-status.upcoming{background:#E0F7FA;color:#006064;}
+.appt-status.past{background:#F3F4F6;color:#6B7D8E;}
+.appt-status.cancelled{background:#FFEBEE;color:#C62828;}
+.cancel-btn{padding:6px 14px;border-radius:6px;border:1.5px solid var(--border);background:transparent;font-size:12px;font-weight:500;color:var(--red);transition:all 0.2s;}
+.cancel-btn:hover{background:#FFEBEE;border-color:var(--red);}
+.no-appt{text-align:center;padding:48px;color:var(--text-muted);}
+.no-appt-icon{font-size:48px;margin-bottom:12px;}
+/* SERVICES */
+.services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
+.service-card{background:white;border-radius:var(--radius);padding:28px;border:1.5px solid var(--border);text-align:center;transition:all 0.25s;}
+.service-card:hover{transform:translateY(-4px);box-shadow:var(--card-shadow);}
+.service-icon{font-size:40px;margin-bottom:16px;}
+.service-title{font-size:16px;font-weight:600;color:var(--text);margin-bottom:8px;}
+.service-desc{font-size:13px;color:var(--text-muted);line-height:1.6;}
+/* CONTACT */
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start;}
+.contact-info{display:flex;flex-direction:column;gap:20px;}
+.contact-item{display:flex;gap:14px;align-items:flex-start;}
+.contact-icon{width:44px;height:44px;border-radius:10px;background:#EBF5FF;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;}
+.contact-label{font-size:13px;font-weight:600;color:var(--text);margin-bottom:4px;}
+.contact-value{font-size:14px;color:var(--text-muted);}
+/* TOAST */
+.toast{position:fixed;bottom:30px;right:30px;background:var(--green);color:white;padding:14px 22px;border-radius:12px;font-size:14px;font-weight:500;box-shadow:0 8px 24px rgba(0,0,0,0.15);z-index:9999;animation:toastIn 0.3s ease;}
+.toast.error{background:var(--red);}
+@keyframes toastIn{from{opacity:0;transform:translateY(20px);}to{opacity:1;transform:translateY(0);}}
+/* MODAL */
+.modal-overlay{position:fixed;inset:0;background:rgba(15,76,117,0.4);z-index:500;display:flex;align-items:center;justify-content:center;backdrop-filter:blur(4px);}
+.modal{background:white;border-radius:20px;padding:36px;max-width:480px;width:90%;box-shadow:0 24px 64px rgba(0,0,0,0.18);}
+.modal h3{font-size:22px;margin-bottom:8px;color:var(--text);}
+.modal p{color:var(--text-muted);font-size:14px;margin-bottom:24px;}
+.modal-btns{display:flex;gap:12px;justify-content:flex-end;}
+.modal-cancel{padding:10px 22px;border:1.5px solid var(--border);border-radius:8px;background:transparent;font-size:14px;font-weight:500;color:var(--text-muted);}
+.modal-confirm{padding:10px 22px;border:none;border-radius:8px;background:var(--red);color:white;font-size:14px;font-weight:600;}
+/* FOOTER */
+.footer{background:var(--primary);color:rgba(255,255,255,0.9);padding:48px 0 24px;}
+.footer-inner{max-width:1200px;margin:0 auto;padding:0 24px;}
+.footer-top{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:40px;margin-bottom:40px;}
+.footer-brand p{font-size:14px;color:rgba(255,255,255,0.6);margin-top:12px;line-height:1.7;}
+.footer-col h4{font-size:14px;font-weight:600;color:white;margin-bottom:16px;}
+.footer-links{display:flex;flex-direction:column;gap:8px;}
+.footer-link{font-size:13px;color:rgba(255,255,255,0.6);text-decoration:none;transition:color 0.2s;}
+.footer-link:hover{color:white;}
+.footer-bottom{border-top:1px solid rgba(255,255,255,0.1);padding-top:20px;display:flex;justify-content:space-between;align-items:center;}
+.footer-copy{font-size:12px;color:rgba(255,255,255,0.5);}
+/* UTILS */
+.flex{display:flex;}.gap-8{gap:8px;}.gap-12{gap:12px;}.items-center{align-items:center;}
+.tag{padding:4px 10px;border-radius:20px;font-size:11px;font-weight:600;}
+.tag-blue{background:#E0F2FE;color:#0369A1;}
+.tag-green{background:#DCFCE7;color:#166534;}
+.tag-orange{background:#FEF3C7;color:#92400E;}
+.edit-search{display:flex;gap:12px;margin-bottom:24px;}
+.edit-search input{flex:1;padding:10px 14px;border:1.5px solid var(--border);border-radius:var(--radius-sm);font-size:14px;outline:none;}
+.edit-search input:focus{border-color:var(--accent);}
+.section-bg-blue{background:linear-gradient(135deg,#EBF5FF,#F0FFFE);}
+@media(max-width:900px){
+  .hero-inner,.contact-grid{grid-template-columns:1fr;}
+  .dept-grid,.services-grid{grid-template-columns:repeat(2,1fr);}
+  .doctors-grid{grid-template-columns:repeat(2,1fr);}
+  .stats-bar-inner{grid-template-columns:repeat(2,1fr);}
+  .appt-section{grid-template-columns:1fr;}
+  .footer-top{grid-template-columns:1fr 1fr;}
+}
+@media(max-width:600px){
+  .dept-grid,.services-grid,.doctors-grid{grid-template-columns:1fr;}
+  .hero h1{font-size:34px;}
+  .section-title{font-size:28px;}
+  .form-row{grid-template-columns:1fr;}
+  .nav-links{display:none;}
+}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script type="text/babel">
+const {useState,useEffect,useRef} = React;
+
+const DOCTORS = [
+  {id:1,name:"Dr. Ananya Sharma",spec:"Cardiology",exp:"12 yrs",patients:"2.4k",emoji:"👩‍⚕️",bg:"#EFF6FF",dept:"Cardiology",fee:800,rating:4.9},
+  {id:2,name:"Dr. Rajan Mehta",spec:"Neurology",exp:"15 yrs",patients:"3.1k",emoji:"👨‍⚕️",bg:"#F0FFF4",dept:"Neurology",fee:900,rating:4.8},
+  {id:3,name:"Dr. Priya Nair",spec:"Pediatrics",exp:"8 yrs",patients:"1.8k",emoji:"👩‍⚕️",bg:"#FFF7ED",dept:"Pediatrics",fee:600,rating:4.9},
+  {id:4,name:"Dr. Vikram Singh",spec:"Orthopedics",exp:"18 yrs",patients:"4.2k",emoji:"👨‍⚕️",bg:"#FDF4FF",dept:"Orthopedics",fee:850,rating:4.7},
+  {id:5,name:"Dr. Meena Pillai",spec:"Dermatology",exp:"10 yrs",patients:"2.0k",emoji:"👩‍⚕️",bg:"#FFF0F5",dept:"Dermatology",fee:700,rating:4.8},
+  {id:6,name:"Dr. Arun Kumar",spec:"General Medicine",exp:"20 yrs",patients:"5.5k",emoji:"👨‍⚕️",bg:"#F0FAFF",dept:"General Medicine",fee:500,rating:4.9},
+  {id:7,name:"Dr. Sunita Rao",spec:"Gynecology",exp:"14 yrs",patients:"3.6k",emoji:"👩‍⚕️",bg:"#FEF9E7",dept:"Gynecology",fee:750,rating:4.8},
+  {id:8,name:"Dr. Karthik Balu",spec:"ENT",exp:"9 yrs",patients:"1.5k",emoji:"👨‍⚕️",bg:"#EAFAF1",dept:"ENT",fee:650,rating:4.7},
+];
+
+const DEPARTMENTS = [
+  {name:"Cardiology",icon:"❤️",desc:"Heart & cardiovascular care with cutting-edge diagnostics",count:"6 Doctors",color:"#FFE4E4"},
+  {name:"Neurology",icon:"🧠",desc:"Comprehensive neurological assessment and treatment",count:"5 Doctors",color:"#EDE4FF"},
+  {name:"Pediatrics",icon:"👶",desc:"Specialized child healthcare from birth through adolescence",count:"8 Doctors",color:"#E4F9FF"},
+  {name:"Orthopedics",icon:"🦴",desc:"Bone, joint and musculoskeletal disorder treatment",count:"7 Doctors",color:"#FFF4E4"},
+  {name:"Dermatology",icon:"✨",desc:"Skin, hair and nail disorders with cosmetic services",count:"4 Doctors",color:"#FFE4F5"},
+  {name:"General Medicine",icon:"🩺",desc:"Primary healthcare and preventive medicine for all ages",count:"12 Doctors",color:"#E4FFE9"},
+];
+
+const SERVICES = [
+  {icon:"🩺",title:"24/7 Emergency Care",desc:"Round-the-clock emergency services with rapid response teams and advanced trauma care."},
+  {icon:"🔬",title:"Advanced Diagnostics",desc:"State-of-the-art labs and imaging including MRI, CT Scan, and digital X-Ray."},
+  {icon:"💊",title:"In-house Pharmacy",desc:"Fully stocked pharmacy open 24 hours a day for all prescription and OTC needs."},
+  {icon:"🏥",title:"ICU & Critical Care",desc:"Specialized intensive care units with expert medical staff and monitoring systems."},
+  {icon:"🚑",title:"Ambulance Services",desc:"GPS-tracked ambulances with paramedic teams, available around the clock."},
+  {icon:"📱",title:"Telemedicine",desc:"Consult with doctors remotely via video, audio, or chat — anytime, anywhere."},
+];
+
+const TIMESLOTS = ["9:00 AM","9:30 AM","10:00 AM","10:30 AM","11:00 AM","11:30 AM","2:00 PM","2:30 PM","3:00 PM","3:30 PM","4:00 PM","4:30 PM"];
+
+function getInitials(name){return name.split(' ').filter(p=>p!=='Dr.').slice(0,2).map(p=>p[0]).join('');}
+
+function formatDate(d){
+  if(!d)return'';
+  const date=new Date(d+'T00:00:00');
+  return date.toLocaleDateString('en-IN',{weekday:'short',year:'numeric',month:'short',day:'numeric'});
+}
+
+function getTodayStr(){
+  const d=new Date();
+  return d.toISOString().split('T')[0];
+}
+
+function getMinDate(){
+  return getTodayStr();
+}
+
+function Toast({msg,type,onClose}){
+  useEffect(()=>{const t=setTimeout(onClose,3000);return()=>clearTimeout(t);},[]);
+  return <div className={`toast${type==='error'?' error':''}`}>{msg}</div>;
+}
+
+function Modal({title,msg,onConfirm,onCancel}){
+  return <div className="modal-overlay"><div className="modal">
+    <h3>{title}</h3><p>{msg}</p>
+    <div className="modal-btns">
+      <button className="modal-cancel" onClick={onCancel}>Keep Appointment</button>
+      <button className="modal-confirm" onClick={onConfirm}>Yes, Cancel</button>
+    </div>
+  </div></div>;
+}
+
+function Nav({page,setPage}){
+  const links=[{id:'home',label:'Home'},{id:'doctors',label:'Doctors'},{id:'departments',label:'Departments'},{id:'services',label:'Services'},{id:'contact',label:'Contact'}];
+  return <nav className="nav"><div className="nav-inner">
+    <a className="logo" href="#" onClick={e=>{e.preventDefault();setPage('home');}}>
+      <div className="logo-icon"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 15v-4H7l5-8v4h4l-5 8z"/></svg></div>
+      <div><div className="logo-text">MediCare Plus</div><div className="logo-sub">Multi-Specialty Hospital</div></div>
+    </a>
+    <div className="nav-links">
+      {links.map(l=><button key={l.id} className={`nav-link${page===l.id?' active':''}`} onClick={()=>setPage(l.id)}>{l.label}</button>)}
+    </div>
+    <div style={{display:'flex',gap:8}}>
+      <button className="nav-link" onClick={()=>setPage('dashboard')}>My Appointments</button>
+      <button className="nav-cta" onClick={()=>setPage('book')}>Book Appointment</button>
+    </div>
+  </div></nav>;
+}
+
+function HeroSection({setPage,prefillDoctor,setPrefillDoctor}){
+  return <section className="hero"><div className="hero-inner">
+    <div>
+      <div className="hero-badge">🏥 Est. 1998 • 25 Years of Excellence</div>
+      <h1>Your Health,<br/>Our <span>Priority</span>.</h1>
+      <p className="hero-desc">World-class healthcare with compassion. Expert doctors, modern facilities, and patient-first care — all under one roof in Coimbatore.</p>
+      <div className="hero-btns">
+        <button className="btn-white" onClick={()=>setPage('book')}>Book Appointment</button>
+        <button className="btn-outline-white" onClick={()=>setPage('departments')}>Our Departments</button>
+      </div>
+      <div className="hero-stats">
+        {[["25+","Years Experience"],["200+","Expert Doctors"],["50k+","Happy Patients"],["24/7","Emergency Care"]].map(([n,l])=>
+          <div key={l} className="hero-stat"><div className="hero-stat-num">{n}</div><div className="hero-stat-label">{l}</div></div>)}
+      </div>
+    </div>
+    <div className="hero-img-card">
+      <div className="hero-img-top" style={{background:'linear-gradient(135deg,#DBEAFE,#BAE6FD)',position:'relative'}}>
+        <div style={{textAlign:'center'}}>
+          <div style={{fontSize:72}}>🏥</div>
+          <div style={{fontSize:14,fontWeight:600,color:'#0F4C75',marginTop:8}}>MediCare Plus Hospital</div>
+          <div style={{fontSize:12,color:'#1B6CA8'}}>Coimbatore, Tamil Nadu</div>
+        </div>
+        <div style={{position:'absolute',top:12,left:12,background:'#22C55E',color:'white',fontSize:11,fontWeight:600,padding:'4px 10px',borderRadius:20}}>🟢 Open 24/7</div>
+      </div>
+      <div className="hero-doctors">
+        {DOCTORS.slice(0,3).map(d=><div key={d.id} className="hero-doc-card">
+          <div className="hero-doc-avatar" style={{background:'linear-gradient(135deg,#0F4C75,#00B4D8)'}}>{getInitials(d.name)}</div>
+          <div className="hero-doc-name">{d.name.replace('Dr. ','Dr.')}</div>
+          <div className="hero-doc-spec">{d.spec}</div>
+        </div>)}
+      </div>
+    </div>
+  </div></section>;
+}
+
+function DepartmentsPage(){
+  return <div className="section-inner">
+    <div className="section-head">
+      <div className="section-label">Our Specialties</div>
+      <h2 className="section-title">World-Class Departments</h2>
+      <p className="section-desc">Specialized care across all major medical disciplines with expert teams and advanced technology.</p>
+    </div>
+    <div className="dept-grid">
+      {DEPARTMENTS.map(d=><div key={d.name} className="dept-card">
+        <div className="dept-icon" style={{background:d.color}}>{d.icon}</div>
+        <div className="dept-name">{d.name}</div>
+        <div className="dept-desc">{d.desc}</div>
+        <div className="dept-count">{d.count}</div>
+      </div>)}
+    </div>
+  </div>;
+}
+
+function DoctorsPage({setPage,setPrefill}){
+  const [search,setSearch]=useState('');
+  const [dept,setDept]=useState('All');
+  const filtered=DOCTORS.filter(d=>(dept==='All'||d.dept===dept)&&(d.name.toLowerCase().includes(search.toLowerCase())||d.spec.toLowerCase().includes(search.toLowerCase())));
+  return <div className="section-inner">
+    <div className="section-head">
+      <div className="section-label">Meet Our Experts</div>
+      <h2 className="section-title">Our Specialist Doctors</h2>
+    </div>
+    <div className="edit-search" style={{marginBottom:24}}>
+      <input placeholder="🔍  Search by name or specialty..." value={search} onChange={e=>setSearch(e.target.value)}/>
+      <select className="form-select" style={{width:200}} value={dept} onChange={e=>setDept(e.target.value)}>
+        <option>All</option>
+        {DEPARTMENTS.map(d=><option key={d.name}>{d.name}</option>)}
+        <option>ENT</option><option>Gynecology</option>
+      </select>
+    </div>
+    <div className="doctors-grid">
+      {filtered.map(d=><div key={d.id} className="doctor-card">
+        <div className="doctor-img" style={{background:d.bg}}>
+          <span style={{fontSize:60}}>{d.emoji}</span>
+          <div className="doctor-badge">⭐ {d.rating}</div>
+        </div>
+        <div className="doctor-info">
+          <div className="doctor-name">{d.name}</div>
+          <div className="doctor-spec">{d.spec}</div>
+          <div className="doctor-meta">
+            <div className="doctor-meta-item"><span>{d.exp}</span> exp.</div>
+            <div className="doctor-meta-item"><span>{d.patients}</span> patients</div>
+            <div className="doctor-meta-item">₹<span>{d.fee}</span>/visit</div>
+          </div>
+        </div>
+        <button className="doctor-book-btn" onClick={()=>{setPrefill(d);setPage('book');}}>Book Appointment</button>
+      </div>)}
+    </div>
+    {filtered.length===0&&<div className="no-appt"><div className="no-appt-icon">🔍</div><p>No doctors found matching your search.</p></div>}
+  </div>;
+}
+
+function ServicesPage(){
+  return <div className="section-inner">
+    <div className="section-head">
+      <div className="section-label">What We Offer</div>
+      <h2 className="section-title">Our Medical Services</h2>
+      <p className="section-desc">Comprehensive healthcare services delivered with expertise, empathy, and cutting-edge technology.</p>
+    </div>
+    <div className="services-grid">
+      {SERVICES.map(s=><div key={s.title} className="service-card">
+        <div className="service-icon">{s.icon}</div>
+        <div className="service-title">{s.title}</div>
+        <div className="service-desc">{s.desc}</div>
+      </div>)}
+    </div>
+  </div>;
+}
+
+function ContactPage(){
+  return <div className="section-inner">
+    <div className="section-head">
+      <div className="section-label">Get In Touch</div>
+      <h2 className="section-title">Contact Us</h2>
+    </div>
+    <div className="contact-grid">
+      <div className="contact-info">
+        {[
+          {icon:"📍",label:"Address",value:"123 Healthcare Avenue, RS Puram, Coimbatore - 641002, Tamil Nadu"},
+          {icon:"📞",label:"Phone",value:"+91 422 123 4567 (24/7 Helpline)"},
+          {icon:"🚨",label:"Emergency",value:"+91 422 999 8888 (Round the clock)"},
+          {icon:"✉️",label:"Email",value:"care@medicareplus.in"},
+          {icon:"🕐",label:"OPD Hours",value:"Mon–Sat: 8:00 AM – 8:00 PM | Sun: 9:00 AM – 2:00 PM"},
+        ].map(c=><div key={c.label} className="contact-item">
+          <div className="contact-icon">{c.icon}</div>
+          <div><div className="contact-label">{c.label}</div><div className="contact-value">{c.value}</div></div>
+        </div>)}
+      </div>
+      <div style={{background:'linear-gradient(135deg,#EBF5FF,#DBEAFE)',borderRadius:16,padding:32,display:'flex',flexDirection:'column',alignItems:'center',justifyContent:'center',minHeight:320}}>
+        <div style={{fontSize:60,marginBottom:16}}>🗺️</div>
+        <div style={{fontFamily:"'Playfair Display',serif",fontSize:20,fontWeight:700,color:'var(--primary)',marginBottom:8}}>Find Us</div>
+        <div style={{fontSize:14,color:'var(--text-muted)',textAlign:'center',lineHeight:1.7}}>123 Healthcare Avenue<br/>RS Puram, Coimbatore<br/>Tamil Nadu – 641002</div>
+        <div style={{marginTop:20,background:'var(--primary)',color:'white',padding:'10px 24px',borderRadius:8,fontSize:14,fontWeight:600}}>Get Directions ↗</div>
+      </div>
+    </div>
+  </div>;
+}
+
+function BookingPage({prefill,setPrefill,onBooked}){
+  const [form,setForm]=useState({
+    patientName:'',phone:'',email:'',age:'',gender:'',
+    department:prefill?prefill.dept:'',
+    doctor:prefill?String(prefill.id):'',
+    date:'',time:'',symptoms:'',type:'New Visit'
+  });
+  const [submitting,setSubmitting]=useState(false);
+  const [errors,setErrors]=useState({});
+
+  useEffect(()=>{
+    if(prefill){setForm(f=>({...f,department:prefill.dept,doctor:String(prefill.id)}));}
+  },[prefill]);
+
+  const filteredDocs=form.department?DOCTORS.filter(d=>d.dept===form.department||d.spec===form.department):DOCTORS;
+
+  const validate=()=>{
+    const e={};
+    if(!form.patientName.trim())e.patientName='Required';
+    if(!form.phone.trim()||!/^\d{10}$/.test(form.phone.replace(/\s/g,'')))e.phone='Valid 10-digit phone required';
+    if(!form.department)e.department='Required';
+    if(!form.doctor)e.doctor='Required';
+    if(!form.date)e.date='Required';
+    if(!form.time)e.time='Required';
+    if(!form.gender)e.gender='Required';
+    return e;
+  };
+
+  const handleSubmit=()=>{
+    const e=validate();
+    if(Object.keys(e).length){setErrors(e);return;}
+    setSubmitting(true);
+    setTimeout(()=>{
+      const doc=DOCTORS.find(d=>d.id===parseInt(form.doctor));
+      const appt={
+        id:'APT'+Date.now(),
+        patientName:form.patientName,
+        phone:form.phone,email:form.email,age:form.age,gender:form.gender,
+        doctorId:parseInt(form.doctor),
+        doctorName:doc.name,doctorSpec:doc.spec,doctorEmoji:doc.emoji,
+        department:form.department,
+        date:form.date,time:form.time,symptoms:form.symptoms,
+        type:form.type,fee:doc.fee,
+        status:'upcoming',
+        bookedAt:new Date().toISOString(),
+      };
+      const existing=JSON.parse(localStorage.getItem('medicare_appointments')||'[]');
+      existing.push(appt);
+      localStorage.setItem('medicare_appointments',JSON.stringify(existing));
+      // Save/update patient profile
+      const profile=JSON.parse(localStorage.getItem('medicare_patient')||'{}');
+      if(!profile.name){
+        localStorage.setItem('medicare_patient',JSON.stringify({name:form.patientName,phone:form.phone,email:form.email,age:form.age,gender:form.gender}));
+      }
+      setSubmitting(false);
+      setPrefill(null);
+      onBooked(appt);
+    },1200);
+  };
+
+  const field=(k,v)=>setForm(f=>({...f,[k]:v}));
+
+  return <div className="section-inner" style={{maxWidth:820}}>
+    <div className="section-head" style={{marginBottom:32}}>
+      <div className="section-label">Quick & Easy</div>
+      <h2 className="section-title">Book an Appointment</h2>
+      <p className="section-desc">Fill in the form below and we'll confirm your slot within minutes.</p>
+    </div>
+    <div style={{background:'white',borderRadius:20,padding:40,border:'1.5px solid var(--border)',boxShadow:'var(--card-shadow)'}}>
+      <div style={{display:'flex',flexDirection:'column',gap:20}}>
+        {/* Patient Info */}
+        <div style={{background:'var(--bg)',borderRadius:12,padding:20}}>
+          <div style={{fontWeight:600,fontSize:15,color:'var(--text)',marginBottom:16}}>👤 Patient Information</div>
+          <div className="form-row">
+            <div className="form-group">
+              <label className="form-label">Full Name *</label>
+              <input className="form-input" placeholder="Enter full name" value={form.patientName} onChange={e=>field('patientName',e.target.value)}/>
+              {errors.patientName&&<span style={{color:'var(--red)',fontSize:12}}>{errors.patientName}</span>}
+            </div>
+            <div className="form-group">
+              <label className="form-label">Phone Number *</label>
+              <input className="form-input" placeholder="10-digit mobile number" value={form.phone} onChange={e=>field('phone',e.target.value)}/>
+              {errors.phone&&<span style={{color:'var(--red)',fontSize:12}}>{errors.phone}</span>}
+            </div>
+          </div>
+          <div className="form-row" style={{marginTop:14}}>
+            <div className="form-group">
+              <label className="form-label">Email Address</label>
+              <input className="form-input" type="email" placeholder="email@example.com" value={form.email} onChange={e=>field('email',e.target.value)}/>
+            </div>
+            <div className="form-group">
+              <label className="form-label">Age</label>
+              <input className="form-input" type="number" placeholder="Age in years" value={form.age} onChange={e=>field('age',e.target.value)}/>
+            </div>
+          </div>
+          <div className="form-row" style={{marginTop:14}}>
+            <div className="form-group">
+              <label className="form-label">Gender *</label>
+              <select className="form-select" value={form.gender} onChange={e=>field('gender',e.target.value)}>
+                <option value="">Select gender</option>
+                <option>Male</option><option>Female</option><option>Other</option>
+              </select>
+              {errors.gender&&<span style={{color:'var(--red)',fontSize:12}}>{errors.gender}</span>}
+            </div>
+            <div className="form-group">
+              <label className="form-label">Visit Type</label>
+              <select className="form-select" value={form.type} onChange={e=>field('type',e.target.value)}>
+                <option>New Visit</option><option>Follow-up</option><option>Emergency</option>
+              </select>
+            </div>
+          </div>
+        </div>
+        {/* Appointment Details */}
+        <div style={{background:'var(--bg)',borderRadius:12,padding:20}}>
+          <div style={{fontWeight:600,fontSize:15,color:'var(--text)',marginBottom:16}}>🗓️ Appointment Details</div>
+          <div className="form-row">
+            <div className="form-group">
+              <label className="form-label">Department *</label>
+              <select className="form-select" value={form.department} onChange={e=>{field('department',e.target.value);field('doctor','');}}>
+                <option value="">Select department</option>
+                {[...new Set(DOCTORS.map(d=>d.spec))].map(s=><option key={s}>{s}</option>)}
+              </select>
+              {errors.department&&<span style={{color:'var(--red)',fontSize:12}}>{errors.department}</span>}
+            </div>
+            <div className="form-group">
+              <label className="form-label">Doctor *</label>
+              <select className="form-select" value={form.doctor} onChange={e=>field('doctor',e.target.value)}>
+                <option value="">Select doctor</option>
+                {(form.department?DOCTORS.filter(d=>d.spec===form.department):DOCTORS).map(d=><option key={d.id} value={d.id}>{d.name} — ₹{d.fee}/visit</option>)}
+              </select>
+              {errors.doctor&&<span style={{color:'var(--red)',fontSize:12}}>{errors.doctor}</span>}
+            </div>
+          </div>
+          <div className="form-row" style={{marginTop:14}}>
+            <div className="form-group">
+              <label className="form-label">Preferred Date *</label>
+              <input className="form-input" type="date" min={getMinDate()} value={form.date} onChange={e=>field('date',e.target.value)}/>
+              {errors.date&&<span style={{color:'var(--red)',fontSize:12}}>{errors.date}</span>}
+            </div>
+            <div className="form-group">
+              <label className="form-label">Preferred Time *</label>
+              <select className="form-select" value={form.time} onChange={e=>field('time',e.target.value)}>
+                <option value="">Select time slot</option>
+                {TIMESLOTS.map(t=><option key={t}>{t}</option>)}
+              </select>
+              {errors.time&&<span style={{color:'var(--red)',fontSize:12}}>{errors.time}</span>}
+            </div>
+          </div>
+          <div className="form-group" style={{marginTop:14}}>
+            <label className="form-label">Symptoms / Reason for Visit</label>
+            <textarea className="form-textarea" placeholder="Briefly describe your symptoms or reason for visit..." value={form.symptoms} onChange={e=>field('symptoms',e.target.value)}/>
+          </div>
+        </div>
+        {/* Fee Info */}
+        {form.doctor&&<div style={{background:'#EBF5FF',borderRadius:12,padding:16,display:'flex',justifyContent:'space-between',alignItems:'center'}}>
+          <div style={{fontSize:14,color:'var(--primary)'}}>
+            <strong>{DOCTORS.find(d=>d.id===parseInt(form.doctor))?.name}</strong>
+            <span style={{marginLeft:8,color:'var(--text-muted)'}}>{DOCTORS.find(d=>d.id===parseInt(form.doctor))?.spec}</span>
+          </div>
+          <div style={{fontSize:16,fontWeight:700,color:'var(--primary)'}}>Consultation: ₹{DOCTORS.find(d=>d.id===parseInt(form.doctor))?.fee}</div>
+        </div>}
+        <button className="submit-btn" onClick={handleSubmit} disabled={submitting}>
+          {submitting?'Booking your appointment...':'✓ Confirm Appointment'}
+        </button>
+      </div>
+    </div>
+  </div>;
+}
+
+function DashboardPage({setPage}){
+  const [appointments,setAppointments]=useState([]);
+  const [tab,setTab]=useState('upcoming');
+  const [modal,setModal]=useState(null);
+  const patient=JSON.parse(localStorage.getItem('medicare_patient')||'{}');
+
+  useEffect(()=>{
+    const appts=JSON.parse(localStorage.getItem('medicare_appointments')||'[]');
+    // Auto-mark past as past
+    const today=getTodayStr();
+    const updated=appts.map(a=>{
+      if(a.status==='upcoming'&&a.date<today)return{...a,status:'past'};
+      return a;
+    });
+    localStorage.setItem('medicare_appointments',JSON.stringify(updated));
+    setAppointments(updated);
+  },[]);
+
+  const cancelAppt=(id)=>{
+    const updated=appointments.map(a=>a.id===id?{...a,status:'cancelled'}:a);
+    setAppointments(updated);
+    localStorage.setItem('medicare_appointments',JSON.stringify(updated));
+    setModal(null);
+  };
+
+  const filtered=appointments.filter(a=>a.status===tab);
+  const upcoming=appointments.filter(a=>a.status==='upcoming');
+  const past=appointments.filter(a=>a.status==='past');
+  const cancelled=appointments.filter(a=>a.status==='cancelled');
+
+  return <div className="section-inner">
+    <div className="section-head" style={{marginBottom:24}}>
+      <div className="section-label">My Health Records</div>
+      <h2 className="section-title">Patient Dashboard</h2>
+    </div>
+    {/* Summary cards */}
+    <div style={{display:'grid',gridTemplateColumns:'repeat(3,1fr)',gap:16,marginBottom:32}}>
+      {[
+        {label:'Upcoming',count:upcoming.length,color:'#E0F7FA',text:'#006064',icon:'📅'},
+        {label:'Past Visits',count:past.length,color:'#F3F4F6',text:'#374151',icon:'✅'},
+        {label:'Cancelled',count:cancelled.length,color:'#FFEBEE',text:'#C62828',icon:'❌'},
+      ].map(s=><div key={s.label} style={{background:s.color,borderRadius:12,padding:'20px 24px',display:'flex',alignItems:'center',gap:14}}>
+        <div style={{fontSize:28}}>{s.icon}</div>
+        <div><div style={{fontSize:26,fontWeight:700,color:s.text,fontFamily:"'Playfair Display',serif"}}>{s.count}</div><div style={{fontSize:13,color:s.text,opacity:0.8}}>{s.label}</div></div>
+      </div>)}
+    </div>
+
+    <div className="dashboard-section">
+      {patient.name&&<div className="patient-header">
+        <div className="patient-avatar">{patient.name.split(' ').slice(0,2).map(p=>p[0]).join('')}</div>
+        <div>
+          <div className="patient-name">{patient.name}</div>
+          <div className="patient-id">📞 {patient.phone} {patient.age&&`• Age: ${patient.age}`} {patient.gender&&`• ${patient.gender}`}</div>
+        </div>
+        <button style={{marginLeft:'auto',background:'var(--primary)',color:'white',border:'none',padding:'10px 20px',borderRadius:8,fontSize:13,fontWeight:600}} onClick={()=>setPage('book')}>+ Book New</button>
+      </div>}
+      <div className="appt-tabs">
+        {[['upcoming','Upcoming'],['past','Past Visits'],['cancelled','Cancelled']].map(([v,l])=>
+          <button key={v} className={`appt-tab${tab===v?' active':''}`} onClick={()=>setTab(v)}>{l} ({appointments.filter(a=>a.status===v).length})</button>
+        )}
+      </div>
+      <div className="appt-list">
+        {filtered.length===0?<div className="no-appt">
+          <div className="no-appt-icon">{tab==='upcoming'?'📅':tab==='past'?'📋':'❌'}</div>
+          <div style={{fontWeight:600,marginBottom:6}}>No {tab} appointments</div>
+          {tab==='upcoming'&&<button style={{background:'var(--primary)',color:'white',border:'none',padding:'10px 24px',borderRadius:8,fontSize:14,fontWeight:600,marginTop:12}} onClick={()=>setPage('book')}>Book an Appointment</button>}
+        </div>:filtered.map(a=><div key={a.id} className={`appt-item ${a.status}`}>
+          <div className="appt-doc">
+            <div className="appt-doc-avatar">{a.doctorEmoji}</div>
+            <div>
+              <div className="appt-doc-name">{a.doctorName}</div>
+              <div className="appt-doc-spec">{a.doctorSpec} • {a.type}</div>
+              {a.symptoms&&<div style={{fontSize:11,color:'var(--text-muted)',marginTop:2,maxWidth:260}}>🩺 {a.symptoms.slice(0,60)}{a.symptoms.length>60?'...':''}</div>}
+            </div>
+          </div>
+          <div style={{display:'flex',alignItems:'center',gap:16}}>
+            <div className="appt-datetime">
+              <div className="appt-date">{formatDate(a.date)}</div>
+              <div className="appt-time">⏰ {a.time}</div>
+              <div style={{fontSize:11,color:'var(--text-muted)',marginTop:2}}>₹{a.fee} consultation</div>
+            </div>
+            <div style={{display:'flex',flexDirection:'column',gap:6,alignItems:'flex-end'}}>
+              <span className={`appt-status ${a.status}`}>{a.status==='upcoming'?'Upcoming':a.status==='past'?'Completed':'Cancelled'}</span>
+              {a.status==='upcoming'&&<button className="cancel-btn" onClick={()=>setModal(a.id)}>Cancel</button>}
+            </div>
+          </div>
+        </div>)}
+      </div>
+    </div>
+    {modal&&<Modal title="Cancel Appointment?" msg="Are you sure you want to cancel this appointment? This action cannot be undone." onConfirm={()=>cancelAppt(modal)} onCancel={()=>setModal(null)}/>}
+  </div>;
+}
+
+function HomePage({setPage,setPrefill}){
+  return <>
+    <HeroSection setPage={setPage} setPrefill={setPrefill}/>
+    {/* Stats Bar */}
+    <div className="stats-bar">
+      <div className="stats-bar-inner">
+        {[["200+","Expert Doctors"],["50k+","Patients Treated"],["25+","Specialties"],["98%","Patient Satisfaction"]].map(([n,l])=>
+          <div key={l} className="stat-item"><div className="stat-num">{n}</div><div className="stat-label">{l}</div></div>)}
+      </div>
+    </div>
+    {/* Departments */}
+    <section className="section">
+      <div className="section-inner">
+        <div className="section-head">
+          <div className="section-label">Our Specialties</div>
+          <h2 className="section-title">Departments</h2>
+          <p className="section-desc">Specialized care across all major medical disciplines.</p>
+        </div>
+        <div className="dept-grid">
+          {DEPARTMENTS.slice(0,6).map(d=><div key={d.name} className="dept-card">
+            <div className="dept-icon" style={{background:d.color}}>{d.icon}</div>
+            <div className="dept-name">{d.name}</div>
+            <div className="dept-desc">{d.desc}</div>
+            <div className="dept-count">{d.count}</div>
+          </div>)}
+        </div>
+        <div style={{textAlign:'center',marginTop:32}}>
+          <button style={{background:'transparent',border:'2px solid var(--primary)',color:'var(--primary)',padding:'12px 32px',borderRadius:10,fontSize:15,fontWeight:600}} onClick={()=>setPage('departments')}>View All Departments →</button>
+        </div>
+      </div>
+    </section>
+    {/* Doctors Preview */}
+    <section className="section" style={{background:'linear-gradient(135deg,#F0F9FF,#E0F2FE)'}}>
+      <div className="section-inner">
+        <div className="section-head">
+          <div className="section-label">Our Team</div>
+          <h2 className="section-title">Featured Doctors</h2>
+        </div>
+        <div className="doctors-grid">
+          {DOCTORS.slice(0,4).map(d=><div key={d.id} className="doctor-card">
+            <div className="doctor-img" style={{background:d.bg}}>
+              <span style={{fontSize:60}}>{d.emoji}</span>
+              <div className="doctor-badge">⭐ {d.rating}</div>
+            </div>
+            <div className="doctor-info">
+              <div className="doctor-name">{d.name}</div>
+              <div className="doctor-spec">{d.spec}</div>
+              <div className="doctor-meta">
+                <div className="doctor-meta-item"><span>{d.exp}</span> exp.</div>
+                <div className="doctor-meta-item">₹<span>{d.fee}</span>/visit</div>
+              </div>
+            </div>
+            <button className="doctor-book-btn" onClick={()=>{setPrefill(d);setPage('book');}}>Book Appointment</button>
+          </div>)}
+        </div>
+        <div style={{textAlign:'center',marginTop:32}}>
+          <button style={{background:'var(--primary)',color:'white',border:'none',padding:'12px 32px',borderRadius:10,fontSize:15,fontWeight:600}} onClick={()=>setPage('doctors')}>Meet All Doctors →</button>
+        </div>
+      </div>
+    </section>
+    {/* Services */}
+    <section className="section">
+      <div className="section-inner">
+        <div className="section-head">
+          <div className="section-label">What We Offer</div>
+          <h2 className="section-title">Our Services</h2>
+        </div>
+        <div className="services-grid">
+          {SERVICES.map(s=><div key={s.title} className="service-card">
+            <div className="service-icon">{s.icon}</div>
+            <div className="service-title">{s.title}</div>
+            <div className="service-desc">{s.desc}</div>
+          </div>)}
+        </div>
+      </div>
+    </section>
+    {/* CTA */}
+    <section className="section" style={{background:'var(--primary)',paddingTop:60,paddingBottom:60}}>
+      <div className="section-inner" style={{textAlign:'center'}}>
+        <div style={{fontSize:44,marginBottom:12}}>🏥</div>
+        <h2 style={{color:'white',fontSize:36,marginBottom:12}}>Ready to Book Your Appointment?</h2>
+        <p style={{color:'rgba(255,255,255,0.8)',fontSize:16,marginBottom:32}}>Over 200 specialist doctors available. Quick online booking, instant confirmation.</p>
+        <button style={{background:'#FFE082',color:'var(--primary)',border:'none',padding:'14px 40px',borderRadius:12,fontSize:16,fontWeight:700}} onClick={()=>setPage('book')}>Book Now — It's Free</button>
+      </div>
+    </section>
+  </>;
+}
+
+function App(){
+  const [page,setPage]=useState('home');
+  const [prefill,setPrefill]=useState(null);
+  const [toast,setToast]=useState(null);
+
+  const showToast=(msg,type='success')=>{setToast({msg,type});};
+
+  const handleBooked=(appt)=>{
+    setPage('dashboard');
+    showToast(`✅ Appointment booked with ${appt.doctorName} on ${formatDate(appt.date)} at ${appt.time}`);
+  };
+
+  return <div>
+    <Nav page={page} setPage={setPage}/>
+    <main style={{minHeight:'80vh'}}>
+      {page==='home'&&<HomePage setPage={setPage} setPrefill={setPrefill}/>}
+      {page==='departments'&&<section className="section"><DepartmentsPage/></section>}
+      {page==='doctors'&&<section className="section"><DoctorsPage setPage={setPage} setPrefill={setPrefill}/></section>}
+      {page==='services'&&<section className="section"><ServicesPage/></section>}
+      {page==='contact'&&<section className="section"><ContactPage/></section>}
+      {page==='book'&&<section className="section"><BookingPage prefill={prefill} setPrefill={setPrefill} onBooked={handleBooked}/></section>}
+      {page==='dashboard'&&<section className="section"><DashboardPage setPage={setPage}/></section>}
+    </main>
+    {/* Footer */}
+    <footer className="footer"><div className="footer-inner">
+      <div className="footer-top">
+        <div className="footer-brand">
+          <div style={{fontFamily:"'Playfair Display',serif",fontSize:22,fontWeight:700,color:'white'}}>MediCare Plus</div>
+          <p>Delivering world-class healthcare with compassion and cutting-edge technology since 1998. Your trusted medical partner in Coimbatore.</p>
+        </div>
+        <div className="footer-col"><h4>Quick Links</h4><div className="footer-links">
+          {['Home','Doctors','Departments','Services','Book Appointment'].map(l=><a key={l} href="#" className="footer-link" onClick={e=>{e.preventDefault();setPage(l==='Book Appointment'?'book':l.toLowerCase().replace(' ',''))}}>{l}</a>)}
+        </div></div>
+        <div className="footer-col"><h4>Departments</h4><div className="footer-links">
+          {DEPARTMENTS.slice(0,5).map(d=><a key={d.name} href="#" className="footer-link">{d.name}</a>)}
+        </div></div>
+        <div className="footer-col"><h4>Contact</h4><div className="footer-links">
+          <span className="footer-link">📍 RS Puram, Coimbatore</span>
+          <span className="footer-link">📞 +91 422 123 4567</span>
+          <span className="footer-link">🚨 Emergency: 999 8888</span>
+          <span className="footer-link">✉️ care@medicareplus.in</span>
+        </div></div>
+      </div>
+      <div className="footer-bottom">
+        <div className="footer-copy">© 2025 MediCare Plus Hospital. College Project — All rights reserved.</div>
+        <div className="footer-copy">Built with ❤️ for healthcare excellence</div>
+      </div>
+    </div></footer>
+    {toast&&<Toast msg={toast.msg} type={toast.type} onClose={()=>setToast(null)}/>}
+  </div>;
+}
+
+ReactDOM.createRoot(document.getElementById('root')).render(<App/>);
+</script>
+</body>
+</html>
